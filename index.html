@@ -42,6 +42,30 @@
     });
   });
 </script>
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  var redes = document.querySelector('.redes-flotantes');
+  if (!redes) return;
+  var zonas = document.querySelectorAll('#contacto, footer');
+
+  // Si el navegador es muy viejo, las dejamos siempre visibles
+  if (!('IntersectionObserver' in window) || !zonas.length) {
+    redes.classList.add('visible');
+    return;
+  }
+
+  var enPantalla = new Set();
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) enPantalla.add(e.target);
+      else enPantalla.delete(e.target);
+    });
+    redes.classList.toggle('visible', enPantalla.size > 0);
+  }, { threshold: 0.15 });
+
+  zonas.forEach(function (z) { obs.observe(z); });
+});
+</script>
 <body>
 <div id="notif-anuncio" class="notif-anuncio-overlay">
   <div class="notif-anuncio-card">
