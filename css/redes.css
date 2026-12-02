@@ -38,6 +38,17 @@
 /* La ventanita de WhatsApp (.wa-burbuja) ahora sube para no taparse con la columna */
 .wa-burbuja{bottom:300px;right:20px}
 
+/* Ocultas por defecto: se deslizan desde la derecha y aparecen en Contacto */
+.redes-flotantes{
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(90px);
+  transition:opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1), visibility .5s;
+}
+.redes-flotantes.visible{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(0);
+}
+
 /* Enlaces de redes en el pie de página */
 .footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
 
